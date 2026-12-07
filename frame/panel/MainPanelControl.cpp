@@ -528,7 +528,9 @@ void MainPanelControl::applyCustomSettings(const CustomSettings &customSettings)
 
 void MainPanelControl::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
-    if (event->oldSize().height() != event->size().height()) {
+    // Icon sizes depend on both width and height; a screen resolution change
+    // can change either one, so recalculate whenever the size changes.
+    if (event->oldSize() != event->size()) {
         resizeDockIcon();
     }
 }

@@ -340,14 +340,16 @@ void MainWindow::moveToScreen(QScreen *screen) {
     }
     m_settings->moveToScreen(screen);
 
+    // m_mainPanel is kept at a fixed size by resizeMainPanelWindow(), so
+    // resize()/adjustSize() below cannot change it.  Re-apply the whole
+    // geometry (window, panel contents, layer-shell zone) so that a screen
+    // geometry/scale change actually resizes the visible panel.
+    resizeMainPanelWindow();
+
     if (m_isWayland) {
-        updateLayerShellExclusiveZone();
         return;
     }
 
-    this->resize(m_settings->m_mainWindowSize);
-    m_mainPanel->resize(m_settings->m_mainWindowSize);
-    m_mainPanel->adjustSize();
     QThread::msleep(100);  // sleep for a short while to make sure the movement is successful
     this->adjustPosition();
     this->setStrutPartial();
@@ -524,6 +526,10 @@ void TopPanelLauncher::rearrange() {
         connect(screen, &QScreen::geometryChanged, this,
             &TopPanelLauncher::monitorsChanged, Qt::UniqueConnection);
         connect(screen, &QScreen::physicalDotsPerInchChanged, this,
+            &TopPanelLauncher::monitorsChanged, Qt::UniqueConnection);
+        // Logical DPI changes (system scaling) may arrive without a geometry
+        // or physical DPI change; the panel has to be resized for those too.
+        connect(screen, &QScreen::logicalDotsPerInchChanged, this,
             &TopPanelLauncher::monitorsChanged, Qt::UniqueConnection);
     }
 
