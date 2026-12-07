@@ -1,4 +1,4 @@
-gxde-top-panel (2.0.4) UNRELEASED; urgency=medium
+gxde-top-panel (2.0.5) UNRELEASED; urgency=medium
 
   [ CharOfString ]
   * 提供Archlinux打包并且接入GXDE Bernese
@@ -6,8 +6,9 @@ gxde-top-panel (2.0.4) UNRELEASED; urgency=medium
   [ gfdgd_xi ]
   * fix: 修复顶栏插件右键无法弹出插件菜单的问题
   * fix: 修复Wayland下打开新窗口顶栏崩溃的问题
+  * fix: 修复x11下分辨率变化后顶栏大小不会自适应的问题
 
- -- gfdgd_xi <3025613752@qq.com>  Tue, 17 Nov 2026 14:15:05 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Mon, 07 Dec 2026 19:42:51 +0800
 
 gxde-top-panel (2.0.1) UNRELEASED; urgency=medium
 
